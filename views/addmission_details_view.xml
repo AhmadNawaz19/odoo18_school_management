@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="addmission_detail_tree_view" model="ir.ui.view">
+        <field name="name">addmission.detail.tree</field>
+        <field name="model">addmission.detail</field>
+        <field name="arch" type="xml">
+            <list sample="1" decoration-success="status == 'confirm'">
+                <field name="real_student_id" />
+                <field name="name" optional="hide"/>
+                <field name="class_name"/>
+                <field name="fees"/>
+                <field name="addmission_date"/>
+                <field name="status"  optional="hide"/>
+                <button name="set_confirm" type="object" string="Confirm" class="fa btn-success"
+                        invisible="status in ['confirm','cancelled']"/>
+                <button name="set_cancelled" type="object" string="Cancelled"  class="fa btn-danger"
+                        invisible="status in ['confirm','cancelled']"/>
+
+            </list>
+        </field>
+    </record>
+
+    <record id="addmission_detail_search_view" model="ir.ui.view">
+        <field name="name">addmission.detail.searcj</field>
+        <field name="model">addmission.detail</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter name="filter_confirm" string="Confirm Student" domain="[('status', '=', 'confirm')]"/>
+                <filter name="filter_cancelled" string="Cancelled Student" domain="[('status', '=', 'cancelled')]"/>
+                <filter name="filter_nonactive" string="unArchive" domain="[('active','=',False)]"/>
+               <group expand="0" string="Group By">
+                    <filter name="group_by_class" string="Class" context="{'group_by':'class_name'}"/>
+                   <separator/>
+                    <filter name="group_by_status" string="Status" context="{'group_by':'status'}"/>
+                </group>
+
+            </search>
+
+        </field>
+    </record>
+
+    <record id="addmission_detail_form_view" model="ir.ui.view">
+        <field name="name">addmission.detail.form</field>
+        <field name="model">addmission.detail</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="Confirm" string="Confirm" type="object" confirm="it's Confirm student"/>
+                    <button name="Cancelled" string="Cancelled" type="object" confirm="it's Cancelled student"/>
+                    <field name="status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="student_id" context="{'show_custom_name': True}"/>
+                            <field name="name"/>
+                            <field name="class_name"/>
+                        </group>
+                        <group>
+                            <field name="currency_id"/>
+                            <field name="fees"/>
+                            <field name="addmission_date"/>
+                            <button name="%(school_managment.student_record_action)d" string="Open Record" type="action" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Other Details">
+                            <group>
+                                <field name="address"/>
+                            </group>
+
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="addmission_detail_action" model="ir.actions.act_window">
+        <field name="name">addmission details</field>
+        <field name="res_model">addmission.detail</field>
+        <field name="binding_view_types">tree,form,search</field>
+        <field name="context">{}</field>
+    </record>
+    <menuitem
+            id="addmission_menu"
+            name="Addmission Details"
+            parent="addmission_root_menu"
+            action="addmission_detail_action"
+            sequence="1"
+    />
+</odoo>

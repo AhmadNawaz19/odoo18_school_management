@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="student_record_tree_view" model="ir.ui.view">
+        <field name="name">student.record.tree</field>
+        <field name="model">student.record</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="student_id"/>
+                <field name="name"/>
+                <field name="class_name"/>
+                <field name="gender"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="student_record_search_view" model="ir.ui.view">
+        <field name="name">student.record.search</field>
+        <field name="model">student.record</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="student_id"/>
+                <field name="class_name"/>
+                <filter name="filter_male" string="Male" domain="[('gender','=','male')]"/>
+                <filter name="filter_femal" string="Femal" domain="[('gender','=','female')]"/>
+                <filter name="filter_nonactive" string="unArchive" domain="[('active','=',False)]"/>
+                <field name="name" filter_domain="['|', ('name','ilike',self), ('student_id','ilike',self)]" />
+                <group expand="1" string="Group By">
+                    <filter string="Group Gender" name="group_by_gender" context="{'group_by': 'gender'}"/>
+                </group>
+                <separator/>
+                <group expand="1" string="Group By">
+                    <filter string="Group class" name="group_by_class" context="{'group_by': 'class_name'}"/>
+                </group>
+
+                <searchpanel>
+                    <field name="gender" icon="fa-users" select="multi" enable_counters="1"/>
+                </searchpanel>
+
+            </search>
+        </field>
+    </record>
+
+    <record id="student_record_form_view" model="ir.ui.view">
+        <field name="name">student.record.form</field>
+        <field name="model">student.record</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                        <field name="image" widget="image" class="oe_avatar"/>
+                    <group>
+                        <group>
+                            <h1><field name="ref" readonly="1"/></h1>
+                            <field name="student_id" default_focus="1"/>
+                            <field name="name"/>
+                            <field name="class_name"/>
+                        </group>
+                        <group>
+                            <field name="gender"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="student_record_action" model="ir.actions.act_window">
+        <field name="name">student record</field>
+        <field name="res_model">student.record</field>
+        <field name="domain"></field>
+        <field name="binding_view_types">tree,form,search</field>
+        <field name="context">{'search_default_filter_male':1, 'search_default_group_by_class':1}</field>
+    </record>
+    <menuitem id="student_record_menu"
+              name="Student Records"
+              parent="student_root_menu"
+              action="student_record_action"
+              sequence='2'
+    />
+</odoo>

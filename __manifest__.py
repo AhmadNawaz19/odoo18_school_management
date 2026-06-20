@@ -1,0 +1,22 @@
+{
+    'name': 'School Managment',
+    'version': '1.0.0',
+    'category': 'education',
+    'author' : 'Ahmad Nawaz',
+    'summary': 'school managment system',
+    'website': '',
+    'description': """   in this software we can manage multiple thing like student detail, present, fees etc. """,
+    'depends': ['mail', 'base','sale'],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/sequence_data.xml',
+        'views/menu.xml',
+        'views/student_record_view.xml',
+        'views/addmission_details_view.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+    'sequence': 1,
+    'license': 'LGPL-3',
+}

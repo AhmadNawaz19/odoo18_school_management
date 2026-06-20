@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access.student.record,access_student_record,school_managment.model_student_record,base.group_user,1,1,1,1
+access.addmission.detail,access_addmission_detail,school_managment.model_addmission_detail,base.group_user,1,1,1,1
